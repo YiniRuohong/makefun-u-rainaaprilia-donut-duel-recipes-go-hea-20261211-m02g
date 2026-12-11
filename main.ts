@@ -3,13 +3,16 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 const ENTRY =
-  "Buttermilk vs. brown-butter maple. Both: 2 cups flour, 1 tbsp sugar, 1 tsp salt, 1 egg, 3/4 cup buttermilk, 375F oil, 90 sec a side. Buttermilk is forgiving; brown butter is worth the smoke alarm.";
+  "250g flour, 40g sugar, 8g salt, 8g baking powder, 1 egg, 30g butter, 175C oil, 2min/side. A: 220ml buttermilk, sugar glaze. B: 200ml milk +40g brown butter, maple glaze. Judge: A. B is a smoke alarm.";
+
+const MIN = 1;
+const MAX = 199;
+
+if (ENTRY.length < MIN || ENTRY.length > MAX) {
+  throw new Error(`entry must be ${MIN}-${MAX} characters, got ${ENTRY.length}`);
+}
 
 const output: string = resolve(process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt");
-
-if (ENTRY.length < 1 || ENTRY.length > 199) {
-  throw new Error(`entry must be 1-199 characters, got ${ENTRY.length}`);
-}
 
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, ENTRY, "utf8");

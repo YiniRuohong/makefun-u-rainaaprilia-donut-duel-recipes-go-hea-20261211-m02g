@@ -1,13 +1,14 @@
 {
-  "name": "makefun-u-rainaaprilia-donut-duel-recipes-go-hea-20261210-ewpq",
+  "name": "makefun-u-rainaaprilia-donut-duel-recipes-go-hea-20261211-m02g",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Writes a 1-199 character donut-duel entry artifact to MAKEFUN_OUTPUT.",
+  "description": "Donut Duel entry artifact writer: a Node 22 program that writes a two-donut head-to-head verdict.",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "start": "node main.ts"
-  }
+  },
+  "license": "MIT"
 }
